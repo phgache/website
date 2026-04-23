@@ -1,0 +1,26 @@
+# La Réauté — static site
+# Universal
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*.bak
+*.log
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Node (if tooling is added later)
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Environment
+.env
+.env.local
+.env.*
+
+# Build outputs (if bundler added later)
+dist/
+build/

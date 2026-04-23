@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- T003 — Document shell -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- T025 — SEO meta tags -->
+  <title>Gîte La Réauté – Nature &amp; Pension de chevaux à Feneu</title>
+  <meta name="description" content="Gîte nature chaleureux et pension de chevaux à Feneu, Maine-et-Loire. Séjournez en pleine campagne et offrez à vos chevaux une pension à taille humaine, respectueuse et bienveillante.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://larealite.fr/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Gîte La Réauté – Nature &amp; Pension de chevaux à Feneu">
+  <meta property="og:description" content="Un lieu unique en Maine-et-Loire : hébergement nature authentique et pension de chevaux bienveillante à Feneu.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://larealite.fr/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200&q=80">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- T028 — Performance: preconnect + dns-prefetch -->
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://formspree.io">
+
+  <!-- Favicon (prevents 404 console error) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+
+  <!-- T003 — Google Fonts: Playfair Display + Lato (non-render-blocking) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400;600&display=swap"></noscript>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- T026 — LocalBusiness JSON-LD structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "La Réauté – Gîte & Pension de chevaux",
+    "description": "Gîte nature chaleureux et pension de chevaux à taille humaine à Feneu, Maine-et-Loire. Séjour authentique en plein campagne, reconnexion nature et bien-être animal.",
+    "url": "https://larealite.fr/",
+    "image": "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200&q=80",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "La Réauté",
+      "addressLocality": "Feneu",
+      "postalCode": "49460",
+      "addressRegion": "Maine-et-Loire",
+      "addressCountry": "FR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 47.5477,
+      "longitude": -0.6017
+    },
+    "amenityFeature": [
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Pension de chevaux",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Hébergement nature",
+        "value": true
+      }
+    ],
+    "priceRange": "€€"
+  }
+  </script>
+</head>
+
+<body>
+  <!-- T029 — Skip-to-content link -->
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <!-- T021 — Sticky header with mobile hamburger nav -->
+  <header class="site-header" role="banner">
+    <a href="#hero" class="site-logo" aria-label="La Réauté — retour en haut de page">
+      La Réauté
+    </a>
+
+    <!-- Hamburger — hidden on desktop -->
+    <button
+      class="hamburger"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      aria-controls="main-nav"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- T021 — Main nav with section anchors -->
+    <nav class="site-nav" id="main-nav" aria-label="Navigation principale">
+      <a href="#gite">Le Gîte</a>
+      <a href="#exterieur">Extérieur</a>
+      <a href="#chevaux">Les Chevaux</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+       ===================================================================== -->
+  <main id="main-content">
+
+    <!-- ==================================================================
+         T006 — Section Hero (#hero)
+         ================================================================== -->
+    <section id="hero" class="section--fullscreen" aria-label="Bienvenue à La Réauté">
+
+      <!-- Hero image: fetchpriority high, eager, srcset 4 widths — T006, T028 -->
+      <img
+        class="section__bg"
+        src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200&q=80"
+        srcset="
+          https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=480&q=75   480w,
+          https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800&q=80   800w,
+          https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200&q=80 1200w,
+          https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1920&q=85 1920w
+        "
+        sizes="100vw"
+        alt="gîte nature Feneu — maison chaleureuse au coucher de soleil"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      >
+
+      <!-- Amber overlay -->
+      <div class="section__overlay" aria-hidden="true"></div>
+
+      <!-- Hero content -->
+      <div class="section__content fade-in">
+        <h1 class="hero__title">Un souffle de nature.<br>Un lien vrai.</h1>
+        <p class="hero__subtitle">
+          Gîte &amp; pension de chevaux à Feneu, au cœur du Maine-et-Loire.
+        </p>
+
+        <!-- T013 — CTA → #contact -->
+        <a href="#contact" class="btn-primary">
+          Venir ressentir
+        </a>
+      </div>
+
+      <!-- C2 finding — scroll cue (spec Section 1 behavior) -->
+      <a href="#gite" class="scroll-cue" aria-label="Découvrir le gîte">↓</a>
+
+    </section>
+
+    <!-- ==================================================================
+         T007 — Section Le Gîte (#gite)
+         ================================================================== -->
+    <section id="gite" aria-labelledby="gite-title">
+      <div class="fade-in">
+        <p class="section-label">Le Gîte</p>
+        <h2 id="gite-title">Un espace pensé pour le repos</h2>
+        <p class="gite__prose">
+          Ici, le bois vieillit bien. La lumière entre doucement. On pose ses affaires,
+          on respire. La Réauté n'est pas un hôtel — c'est une maison qui s'ouvre,
+          avec ses odeurs de terre et de foin, ses recoins où l'on s'installe sans effort.
+          Un séjour pour ceux qui cherchent autre chose.
+        </p>
+      </div>
+
+      <!-- T007 — Diptyque: cuisine + salon, lazy loading -->
+      <div class="gite__images fade-in">
+        <img
+          src="https://images.unsplash.com/photo-1505691723518-36a5ac3be353?w=900&q=80"
+          srcset="
+            https://images.unsplash.com/photo-1505691723518-36a5ac3be353?w=480&q=75 480w,
+            https://images.unsplash.com/photo-1505691723518-36a5ac3be353?w=800&q=80 800w,
+            https://images.unsplash.com/photo-1505691723518-36a5ac3be353?w=900&q=80 900w
+          "
+          sizes="(min-width: 768px) 50vw, 100vw"
+          alt="cuisine bois chaleureuse"
+          loading="lazy"
+          decoding="async"
+        >
+        <img
+          src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=900&q=80"
+          srcset="
+            https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=480&q=75 480w,
+            https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80 800w,
+            https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=900&q=80 900w
+          "
+          sizes="(min-width: 768px) 50vw, 100vw"
+          alt="salon cosy nature"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         T008 — Section Extérieur (#exterieur) [P]
+         ================================================================== -->
+    <section
+      id="exterieur"
+      class="section--fullscreen"
+      aria-labelledby="exterieur-title"
+    >
+      <img
+        class="section__bg"
+        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80"
+        srcset="
+          https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=480&q=75   480w,
+          https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80   800w,
+          https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80 1200w,
+          https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1920&q=85 1920w
+        "
+        sizes="100vw"
+        alt="jardin calme campagne"
+        loading="lazy"
+        decoding="async"
+      >
+
+      <div class="section__overlay" aria-hidden="true"></div>
+
+      <div class="section__content fade-in">
+        <h2 id="exterieur-title">La nature comme seul horizon</h2>
+        <p class="exterieur__tagline">
+          Des matins sans bruit. L'herbe, le ciel, le temps qui passe autrement.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         T009 — Section Chevaux (#chevaux) [P]
+         T018 — Full philosophy content
+         ================================================================== -->
+    <section
+      id="chevaux"
+      class="section--fullscreen"
+      aria-labelledby="chevaux-title"
+    >
+      <img
+        class="section__bg"
+        src="https://images.unsplash.com/photo-1501706362039-c6e08e0eafc6?w=1200&q=80"
+        srcset="
+          https://images.unsplash.com/photo-1501706362039-c6e08e0eafc6?w=480&q=75   480w,
+          https://images.unsplash.com/photo-1501706362039-c6e08e0eafc6?w=800&q=80   800w,
+          https://images.unsplash.com/photo-1501706362039-c6e08e0eafc6?w=1200&q=80 1200w,
+          https://images.unsplash.com/photo-1501706362039-c6e08e0eafc6?w=1920&q=85 1920w
+        "
+        sizes="100vw"
+        alt="cheval prairie nature"
+        loading="lazy"
+        decoding="async"
+      >
+
+      <div class="section__overlay" aria-hidden="true"></div>
+
+      <div class="section__content fade-in">
+        <h2 id="chevaux-title">Une pension à taille humaine</h2>
+
+        <!-- T018 — Philosophy paragraph with bien-être vocabulary -->
+        <p class="chevaux__philosophy">
+          Ici, on prend soin des chevaux comme on prendrait soin d'un ami.
+          Pas de box, pas de routine mécanique. On accompagne chaque cheval
+          selon son caractère, son rythme, ses besoins. On respecte le vivant —
+          sa liberté, sa nature, son espace. La pension à La Réauté,
+          c'est une relation, pas un service.
+        </p>
+
+        <!-- Proprietor quote -->
+        <blockquote>
+          « Un cheval heureux, c'est un cheval qui a de l'espace pour être lui-même. »
+        </blockquote>
+
+        <!-- T020 — Scroll cue to #contact (UX enhancement) -->
+        <a href="#contact" class="chevaux__cue" aria-label="Aller au formulaire de contact">
+          Prendre contact ↓
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         T010 — Section Contact (#contact)
+         T014 — Form fields (⚠️ replace {form_id} with real Formspree ID)
+         T024 — Mobile-optimized inputs
+         ================================================================== -->
+    <section
+      id="contact"
+      class="section--form"
+      aria-labelledby="contact-title"
+    >
+      <div class="form-container fade-in">
+
+        <p class="section-label">Contact</p>
+        <h2 id="contact-title">Vous avez envie de venir ?</h2>
+        <p class="contact__subtitle">
+          Écrivez-nous. Nous vous répondrons avec soin, simplement.
+        </p>
+
+        <!-- Address block + map link — T010, FR-016 -->
+        <address class="contact__address">
+          La Réauté<br>
+          Feneu, 49460 Maine-et-Loire<br>
+          <a
+            href="https://maps.google.com/?q=Feneu,+Maine-et-Loire,+France"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-link"
+          >
+            Voir sur Google Maps →
+          </a>
+        </address>
+
+        <!-- T014 — Contact form
+             ⚠️ SETUP REQUIRED: Replace {form_id} with your real Formspree form ID
+             Register at https://formspree.io and create a form to get the ID.
+        -->
+        <form
+          id="contact-form"
+          class="contact-form"
+          action="https://formspree.io/f/{form_id}"
+          method="POST"
+          novalidate
+        >
+          <!-- Hidden subject field — dynamically updated by JS (T019) -->
+          <input type="hidden" name="_subject" value="La Réauté — Demande de contact">
+
+          <!-- Honeypot anti-spam -->
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+          <!-- Prénom — T014, T024 -->
+          <div class="form-group">
+            <label for="prenom">Votre prénom</label>
+            <input
+              type="text"
+              id="prenom"
+              name="prenom"
+              required
+              minlength="2"
+              maxlength="60"
+              autocomplete="given-name"
+              placeholder="Marie"
+            >
+          </div>
+
+          <!-- Email — T014, T024 -->
+          <div class="form-group">
+            <label for="email">Adresse email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              inputmode="email"
+              placeholder="marie@exemple.fr"
+            >
+          </div>
+
+          <!-- Téléphone — T014, T024 -->
+          <div class="form-group">
+            <label for="telephone">Téléphone <span aria-hidden="true" style="font-weight:300;opacity:.7;">(optionnel)</span></label>
+            <input
+              type="tel"
+              id="telephone"
+              name="telephone"
+              autocomplete="tel"
+              placeholder="06 00 00 00 00"
+            >
+          </div>
+
+          <!-- Motif — T014, T019 -->
+          <div class="form-group">
+            <label for="motif">Votre demande</label>
+            <select
+              id="motif"
+              name="motif"
+              required
+              autocomplete="off"
+            >
+              <option value="" disabled selected>Choisissez un motif…</option>
+              <option value="gite">Séjour au gîte</option>
+              <option value="pension">Pension chevaux</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+
+          <!-- Message — T014 -->
+          <div class="form-group">
+            <label for="message">Votre message</label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              minlength="10"
+              maxlength="2000"
+              rows="5"
+              placeholder="Dites-nous ce que vous cherchez…"
+            ></textarea>
+          </div>
+
+          <!-- Network-error alert — T017, role alert for a11y -->
+          <div class="form-alert" role="alert" aria-live="assertive"></div>
+
+          <!-- Submit — T013 style via .btn-submit -->
+          <button type="submit" class="btn-submit">
+            Envoyer ma demande
+          </button>
+
+        </form>
+        <!-- End form -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================================================================
+       Footer — T027 landmark
+       ================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <p>© 2026 La Réauté — Gîte &amp; Pension de chevaux — Feneu, Maine-et-Loire</p>
+    <p>
+      <a href="mailto:contact@larealite.fr">contact@larealite.fr</a>
+    </p>
+  </footer>
+
+  <!-- JS — deferred, non-blocking -->
+  <script src="js/script.js" defer></script>
+
+</body>
+</html>

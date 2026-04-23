@@ -1,0 +1,873 @@
+/* ==========================================================================
+   La Réauté — Gîte & Pension de chevaux
+   styles.css — Constitution v1.1.0
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   T002 — Custom Properties (palette, typography, spacing)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette — constitution v1.1.0 */
+  --vert-profond:   #2D5016;
+  --vert-mousse:    #4A7C2F;
+  --ambre-dore:     #C4956A;
+  --ambre-clair:    #D4A574;
+  --brun-terre:     #3D3229;
+  --creme-lin:      #F5F0E8;
+  --creme-sable:    #EDE8DB;
+  --blanc-naturel:  #FAFAF8;
+
+  /* Typography */
+  --font-titre:  'Playfair Display', Georgia, serif;
+  --font-corps:  'Lato', system-ui, sans-serif;
+
+  /* Type scale */
+  --fs-hero:    clamp(2.4rem, 6vw, 5rem);
+  --fs-h2:      clamp(1.8rem, 4vw, 3rem);
+  --fs-h3:      clamp(1.2rem, 2.5vw, 1.8rem);
+  --fs-body:    clamp(1rem, 1.5vw, 1.125rem);
+  --fs-small:   0.875rem;
+
+  /* Spacing scale */
+  --space-xs:   0.5rem;
+  --space-sm:   1rem;
+  --space-md:   2rem;
+  --space-lg:   4rem;
+  --space-xl:   8rem;
+
+  /* Transitions */
+  --transition-base: 300ms ease;
+  --transition-fade: 600ms ease;
+
+  /* Layout */
+  --max-content: 800px;
+  --max-wide:    1200px;
+}
+
+/* --------------------------------------------------------------------------
+   T004 — CSS Base Reset
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  /* scroll-behavior wrapped in motion-safe (analysis finding N3) */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-corps);
+  font-size: var(--fs-body);
+  color: var(--brun-terre);
+  background-color: var(--creme-lin); /* never white — constitution Principle I */
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   T029 — Skip-to-content link
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-sm);
+  z-index: 9999;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--vert-profond);
+  color: var(--creme-lin);
+  font-size: var(--fs-small);
+  border-radius: 4px;
+  transition: left var(--transition-base);
+}
+
+.skip-link:focus {
+  left: var(--space-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Header & Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  transition: background var(--transition-base), box-shadow var(--transition-base);
+}
+
+.site-header.scrolled {
+  background: rgba(245, 240, 232, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 16px rgba(61, 50, 41, 0.08);
+}
+
+.site-logo {
+  font-family: var(--font-titre);
+  font-size: 1.25rem;
+  color: var(--creme-lin);
+  letter-spacing: 0.02em;
+  transition: color var(--transition-base);
+}
+
+.site-header.scrolled .site-logo {
+  color: var(--brun-terre);
+}
+
+.site-nav {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.site-nav a {
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--creme-lin);
+  transition: opacity var(--transition-base);
+}
+
+.site-nav a:hover {
+  opacity: 0.7;
+}
+
+.site-header.scrolled .site-nav a {
+  color: var(--brun-terre);
+}
+
+/* Hamburger button — hidden on desktop */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 28px;
+  padding: var(--space-xs);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  height: 2px;
+  background: var(--creme-lin);
+  border-radius: 2px;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.site-header.scrolled .hamburger span {
+  background: var(--brun-terre);
+}
+
+/* Mobile nav overlay */
+@media (max-width: 767px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-lg);
+    background: rgba(61, 50, 41, 0.97);
+    transform: translateX(100%);
+    transition: transform 400ms ease;
+    z-index: 99;
+  }
+
+  .site-nav a {
+    font-size: 1.5rem;
+    color: var(--creme-lin);
+    letter-spacing: 0.12em;
+  }
+
+  .nav-open .site-nav {
+    transform: translateX(0);
+  }
+
+  /* Hamburger → X animation */
+  .nav-open .hamburger span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-open .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-open .hamburger span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   T011 — Section layouts + fade-in base state
+   -------------------------------------------------------------------------- */
+
+/* Fullscreen sections */
+.section--fullscreen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.section--fullscreen .section__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.section__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.section__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  max-width: var(--max-content);
+}
+
+/* Split section (Gîte: image + text) */
+.section--split {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-xl) var(--space-md);
+  gap: var(--space-lg);
+  background: var(--creme-lin);
+}
+
+.section--split .split__images {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.section--split .split__images img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgba(61, 50, 41, 0.12);
+}
+
+.section--split .split__text {
+  max-width: var(--max-content);
+  margin: 0 auto;
+}
+
+/* Form section (Contact) */
+.section--form {
+  padding: var(--space-xl) var(--space-md);
+  background: var(--creme-lin);
+}
+
+.section--form .form-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Fade-in base state — T011 */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--transition-fade), transform var(--transition-fade);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* No-JS fallback — T012, analysis C5 */
+@media (scripting: none) {
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reduced motion — override all transitions */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Section: Hero (#hero) — T006
+   -------------------------------------------------------------------------- */
+#hero {
+  color: var(--creme-lin);
+}
+
+#hero .section__overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(45, 80, 22, 0.25) 0%,
+    rgba(61, 50, 41, 0.55) 100%
+  );
+}
+
+#hero .hero__title {
+  font-family: var(--font-titre);
+  font-size: var(--fs-hero);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: var(--space-sm);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+#hero .hero__subtitle {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-lg);
+  opacity: 0.92;
+}
+
+/* Scroll cue — C2 finding */
+.scroll-cue {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  color: var(--creme-lin);
+  font-size: 1.5rem;
+  opacity: 0.7;
+  animation: cue-bounce 2s ease-in-out infinite;
+  cursor: pointer;
+  border: none;
+  background: none;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cue-bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%        { transform: translateX(-50%) translateY(8px); }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Section: Le Gîte (#gite) — T007
+   -------------------------------------------------------------------------- */
+#gite {
+  padding: var(--space-xl) var(--space-md);
+  background: var(--creme-lin);
+}
+
+#gite .section-label {
+  font-size: var(--fs-small);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ambre-dore);
+  margin-bottom: var(--space-sm);
+}
+
+#gite h2 {
+  font-family: var(--font-titre);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  color: var(--brun-terre);
+  margin-bottom: var(--space-md);
+  line-height: 1.25;
+}
+
+#gite .gite__prose {
+  font-size: var(--fs-body);
+  color: var(--brun-terre);
+  max-width: 60ch;
+  margin-bottom: var(--space-lg);
+  line-height: 1.8;
+}
+
+#gite .gite__images {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+#gite .gite__images img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgba(61, 50, 41, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Section: Extérieur (#exterieur) — T008
+   -------------------------------------------------------------------------- */
+#exterieur {
+  color: var(--creme-lin);
+}
+
+#exterieur .section__overlay {
+  background: linear-gradient(
+    to right,
+    rgba(45, 80, 22, 0.4) 0%,
+    rgba(45, 80, 22, 0.1) 60%,
+    transparent 100%
+  );
+}
+
+#exterieur .section__content {
+  text-align: left;
+  padding-left: clamp(var(--space-md), 8vw, var(--space-xl));
+}
+
+#exterieur h2 {
+  font-family: var(--font-titre);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  margin-bottom: var(--space-sm);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+#exterieur .exterieur__tagline {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+  max-width: 40ch;
+}
+
+/* --------------------------------------------------------------------------
+   Section: Chevaux (#chevaux) — T009
+   -------------------------------------------------------------------------- */
+#chevaux {
+  color: var(--creme-lin);
+}
+
+#chevaux .section__overlay {
+  background: linear-gradient(
+    to top,
+    rgba(61, 50, 41, 0.65) 0%,
+    rgba(61, 50, 41, 0.1) 60%,
+    transparent 100%
+  );
+}
+
+#chevaux .section__content {
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  max-width: 680px;
+}
+
+#chevaux h2 {
+  font-family: var(--font-titre);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  margin-bottom: var(--space-md);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+#chevaux .chevaux__philosophy {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.85;
+  opacity: 0.95;
+}
+
+#chevaux blockquote {
+  margin-top: var(--space-lg);
+  font-family: var(--font-titre);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  opacity: 0.85;
+  border-left: 3px solid var(--ambre-dore);
+  padding-left: var(--space-md);
+  text-align: left;
+}
+
+/* Chevaux scroll cue link (T020) */
+.chevaux__cue {
+  display: inline-block;
+  margin-top: var(--space-lg);
+  color: var(--creme-lin);
+  font-size: var(--fs-small);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  transition: opacity var(--transition-base);
+}
+
+.chevaux__cue:hover {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Section: Contact (#contact) — T010, T015
+   -------------------------------------------------------------------------- */
+#contact {
+  background: var(--creme-lin);
+}
+
+#contact .section-label {
+  font-size: var(--fs-small);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ambre-dore);
+  margin-bottom: var(--space-sm);
+}
+
+#contact h2 {
+  font-family: var(--font-titre);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  color: var(--brun-terre);
+  margin-bottom: var(--space-sm);
+  line-height: 1.25;
+}
+
+#contact .contact__subtitle {
+  color: var(--brun-terre);
+  opacity: 0.75;
+  margin-bottom: var(--space-lg);
+  max-width: 55ch;
+}
+
+/* Address block */
+.contact__address {
+  font-style: normal;
+  margin-bottom: var(--space-lg);
+  font-size: var(--fs-small);
+  color: var(--brun-terre);
+  opacity: 0.8;
+  line-height: 1.8;
+}
+
+.map-link {
+  display: inline-block;
+  margin-top: var(--space-xs);
+  color: var(--vert-profond);
+  text-decoration: underline;
+  font-size: var(--fs-small);
+  transition: opacity var(--transition-base);
+}
+
+.map-link:hover {
+  opacity: 0.7;
+}
+
+/* Form — T015 */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-group label {
+  font-size: var(--fs-small);
+  letter-spacing: 0.05em;
+  color: var(--brun-terre);
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-height: 48px; /* tactile sizing */
+  padding: 0.75rem 1rem;
+  font-family: var(--font-corps);
+  font-size: 1rem; /* prevent iOS zoom — T024 */
+  color: var(--brun-terre);
+  background: var(--blanc-naturel);
+  border: 1.5px solid var(--brun-terre);
+  border-radius: 4px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--ambre-dore);
+  box-shadow: 0 0 0 3px rgba(196, 149, 106, 0.2);
+}
+
+.form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233D3229' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+/* Field error — constitution Ambre doré, NOT red (analysis I1) */
+.field-error {
+  font-size: var(--fs-small);
+  color: var(--ambre-dore);
+  margin-top: 0.25rem;
+  display: none;
+}
+
+.field-error.visible {
+  display: block;
+}
+
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea {
+  border-color: var(--ambre-dore);
+}
+
+/* Submit button */
+.btn-submit {
+  align-self: flex-start;
+  padding: 0.9rem 2.5rem;
+  font-family: var(--font-corps);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--creme-lin);
+  background: var(--ambre-dore);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: 0 4px 16px rgba(196, 149, 106, 0.3);
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: var(--ambre-clair);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(196, 149, 106, 0.4);
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Spinner inside button */
+.btn-submit .spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(245, 240, 232, 0.4);
+  border-top-color: var(--creme-lin);
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Form success state */
+.form-success {
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  font-family: var(--font-titre);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: var(--vert-profond);
+  line-height: 1.6;
+}
+
+/* Form error alert */
+.form-alert {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--creme-sable);
+  border-left: 3px solid var(--ambre-dore);
+  border-radius: 4px;
+  font-size: var(--fs-small);
+  color: var(--brun-terre);
+  display: none;
+}
+
+.form-alert.visible {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Primary CTA Button — T013
+   -------------------------------------------------------------------------- */
+.btn-primary {
+  display: inline-block;
+  padding: 1rem 2.8rem;
+  font-family: var(--font-corps);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--brun-terre); /* dark text on amber — WCAG AA contrast ≥ 4.5:1 */
+  background: var(--ambre-dore); /* #C4956A — constitution authority */
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: 0 4px 20px rgba(196, 149, 106, 0.35);
+  text-decoration: none;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--ambre-clair);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(196, 149, 106, 0.45);
+  outline: none;
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid var(--ambre-dore);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Typography utilities
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-titre);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.section-title {
+  font-family: var(--font-titre);
+  font-size: var(--fs-h2);
+  color: var(--brun-terre);
+  margin-bottom: var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding: var(--space-lg) var(--space-md);
+  background: var(--brun-terre);
+  color: var(--creme-sable);
+  text-align: center;
+  font-size: var(--fs-small);
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+  line-height: 2;
+}
+
+.site-footer a {
+  color: var(--ambre-clair); /* #D4A574 — sufficient contrast on --brun-terre bg */
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   T022 — Responsive breakpoints (mobile-first)
+   -------------------------------------------------------------------------- */
+
+/* Tablet: min-width 768px */
+@media (min-width: 768px) {
+  .section--split {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .section--split .split__images {
+    flex: 0 0 55%;
+    flex-direction: row;
+  }
+
+  .section--split .split__text {
+    flex: 1;
+  }
+
+  #gite .gite__images {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .section--form {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  #gite {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  #contact {
+    padding: var(--space-xl) var(--space-lg);
+  }
+}
+
+/* Desktop: min-width 1200px */
+@media (min-width: 1200px) {
+  .section--split {
+    padding: var(--space-xl);
+    max-width: var(--max-wide);
+    margin: 0 auto;
+  }
+
+  #gite {
+    max-width: var(--max-wide);
+    margin: 0 auto;
+    padding: var(--space-xl);
+  }
+
+  #contact .form-container {
+    max-width: 720px;
+  }
+
+  .section__content {
+    padding: var(--space-xl);
+  }
+}
